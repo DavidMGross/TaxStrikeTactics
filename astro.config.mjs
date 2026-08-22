@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import {
   defListHastHandlers,
@@ -8,11 +9,15 @@ import {
 
 // https://astro.build/config
 export default defineConfig({
+    site: 'https://sniggle.net',
     markdown: {
-      extendDefaultPlugins: true,
+      // Astro 7 renders Markdown with Sätteri by default; remark-definition-list
+      // is a remark plugin, so opt back in to the unified() remark/rehype pipeline.
       // Applied to .md and .mdx files
-      remarkPlugins: [remarkDefinitionList],
-      remarkRehype: { handlers: defListHastHandlers },
+      processor: unified({
+        remarkPlugins: [remarkDefinitionList],
+        remarkRehype: { handlers: defListHastHandlers },
+      }),
     },
     base: '/TPL/TaxStrikeTactics',
     integrations: [
@@ -37,10 +42,7 @@ export default defineConfig({
           './src/styles/custom.css',
           '@fontsource/aleo/400.css',
           '@fontsource/aleo/600.css',
-          '@fontsource/edu-sa-beginner/400.css',
-          '@fontsource/edu-sa-beginner/500.css',
-          '@fontsource/edu-sa-beginner/600.css',
-          '@fontsource/edu-sa-beginner/700.css',
+          '@fontsource-variable/edu-sa-beginner',
         ],
         social: [
           { icon: 'github', label: 'GitHub', href: 'https://github.com/DavidMGross/TaxStrikeTactics' },
